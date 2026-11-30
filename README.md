@@ -309,3 +309,12 @@ Potential next steps include background research jobs, improved document/table e
 ---
 
 Developed by **Srajan Umrao** as a full-stack development internship assignment.
+
+## Live Demo
+
+**Live Application:** [AI Builds My Website](https://ai-builds-my-website-production-617fd44c.up.railway.app/)
+
+The application is deployed on Railway using Docker, Laravel and MySQL.
+
+> Hosted on Railway's free tier. Availability is subject to hosting and API usage limits.
+
