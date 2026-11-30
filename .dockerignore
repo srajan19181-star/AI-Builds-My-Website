@@ -1,0 +1,10 @@
+.env
+.git
+vendor
+node_modules
+storage/logs/*
+storage/app/private/*
+
+.env.txt
+.env.*
+!.env.example

@@ -1,0 +1,13 @@
+<?php
+require __DIR__.'/../app/Services/WebsiteRules.php';require __DIR__.'/../app/Services/SafeFetch.php';
+use App\Services\{WebsiteRules,SafeFetch};
+function check($truth,$name){if(!$truth){fwrite(STDERR,"FAIL $name\n");exit(1);}echo "PASS $name\n";}
+$e=[['id'=>1,'text'=>'Phone: 123; Phone: 456']];$facts=WebsiteRules::evidenceFacts([['field'=>'phone','value'=>'123','source_id'=>1,'quote'=>'Phone: 123'],['field'=>'phone','value'=>'456','source_id'=>1,'quote'=>'Phone: 456'],['field'=>'phone','value'=>'999','source_id'=>1,'quote'=>'Phone: 999']],$e);check(count($facts)===2,'reject fabricated evidence');check(WebsiteRules::conflicts($facts)===['phone'],'conflict detection');$a=[['field'=>'name','value'=>'Example Café'],...$facts];$d=WebsiteRules::defaults($a,'restaurant');check($d['theme']==='hospitality','category theme');check(WebsiteRules::validateDraft($d,$a,[])===$d,'draft schema round trip');$d['sections'][0]['fact_ids']=[999];try{WebsiteRules::validateDraft($d,$a,[]);check(false,'invalid references');}catch(InvalidArgumentException){check(true,'invalid references rejected');}check(!SafeFetch::publicIp('127.0.0.1')&&!SafeFetch::publicIp('169.254.169.254')&&!SafeFetch::publicIp('10.1.2.3')&&SafeFetch::publicIp('8.8.8.8'),'network address policy');
+
+check(count(WebsiteRules::deduplicate([['field'=>'name','value'=>'Cafe','source_id'=>1],['field'=>'name','value'=>'cafe','source_id'=>2]]))===1,'case-insensitive deduplication');
+$m=WebsiteRules::defaults([['field'=>'name','value'=>'Cafe'],['field'=>'menu_item','value'=>'Espresso 90']],'restaurant');check(count(array_filter($m['sections'],fn($s)=>$s['type']==='menu'&&$s['fact_ids']===[1]))===1,'menu row retained');
+
+$plan=['theme'=>'hospitality','sections'=>[['type'=>'menu','heading'=>'Explore our menu'],['type'=>'hero','heading'=>'Welcome']]];
+$mapped=WebsiteRules::applyLayoutPlan($plan,$m,$m['facts'],[]);
+check($mapped['facts']===$m['facts']&&$mapped['sections'][0]['id']===$m['sections'][0]['id']&&$mapped['sections'][1]['fact_ids']===[1]&&$mapped['sections'][1]['heading']==='Explore our menu','AI layout preserves facts, IDs and hero position');
+foreach([['theme'=>'hospitality','sections'=>[['type'=>'hero','heading'=>'Welcome']]],['theme'=>'hospitality','sections'=>[['type'=>'hero','heading'=>'Welcome'],['type'=>'hero','heading'=>'Welcome']]],['theme'=>'hospitality','sections'=>[['type'=>'hero','heading'=>'Explore our menu'],['type'=>'menu','heading'=>'Explore our menu']]]] as $bad){try{WebsiteRules::applyLayoutPlan($bad,$m,$m['facts'],[]);check(false,'invalid AI layout');}catch(InvalidArgumentException){check(true,'invalid AI layout rejected');}}

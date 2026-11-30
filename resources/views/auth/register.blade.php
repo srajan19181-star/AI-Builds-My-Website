@@ -1,0 +1,4 @@
+@extends('layouts.app')
+@section('content')
+<div class="auth-shell"><div class="auth-card glass"><span class="eyebrow">START BUILDING</span><h1>Your new workspace.</h1><p>Create an account to publish your first website.</p><form method="post" action="{{ route('register') }}">@csrf<label>Name<input name="name" value="{{ old('name') }}" required autocomplete="name"></label><label>Email<input type="email" name="email" value="{{ old('email') }}" required autocomplete="email"></label><label>Password<input type="password" name="password" required minlength="8" autocomplete="new-password"></label><label>Confirm password<input type="password" name="password_confirmation" required autocomplete="new-password"></label><button class="primary full">Create account ↗</button></form><p>Already registered? <a href="{{ route('login') }}">Sign in</a></p></div></div>
+@endsection

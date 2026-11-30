@@ -1,0 +1,10 @@
+AI Website Maker — generation structured-output fix
+
+For AI-website-maker-upgraded.zip (not a replacement for the complete project).
+Copy the app and tests folders into the existing Laravel project root, merging folders and replacing matching files. Keep .env and database volumes intact.
+Run from the project root:
+  docker compose up -d --build app
+  docker compose exec app php artisan optimize:clear
+  docker compose exec app php tests/standalone.php
+Return to the verified business and click Generate with Gemini. Do not choose the template fallback for the AI acceptance test.
+The AI now selects layout, theme and headings via a compact schema; server retains original fact references, assets and section IDs. Invalid layout/JSON is retried once. Live Gemini calls were not tested; API quota and model schema compatibility remain dependencies.
