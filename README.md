@@ -6,6 +6,16 @@
 
 [Repository](https://github.com/srajan19181-star/AI-Builds-My-Website) · [Engineering decisions](DECISIONS.md) · [Quick start](#quick-start-recommended-docker) · [Troubleshooting](#troubleshooting)
 
+## 🚀 Live Demo
+
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Visit%20Website-7C3AED?style=for-the-badge&logo=railway&logoColor=white)](https://ai-builds-my-website-production-617fd44c.up.railway.app/)
+
+**Live Website:** [AI Builds My Website](https://ai-builds-my-website-production-617fd44c.up.railway.app/)
+
+The application is deployed on Railway using Laravel, MySQL, and Docker, with Google Gemini and Tavily API integration.
+
+> Hosted on Railway's free tier. Availability is subject to hosting and API usage limits.
+
 ## Overview
 
 AI Builds My Website is an evidence-first website builder developed for a full-stack development internship assignment. Business owners provide their business name, city, links and supporting files. The application collects evidence, extracts structured facts, requests clarification where necessary, and generates an editable website from approved information.
